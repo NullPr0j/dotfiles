@@ -92,6 +92,15 @@ fi
 #alias la='ls -A'
 #alias l='ls -CF'
 
+alias ..="cd .."
+alias sudo="doas"
+alias ping="ping -c 5"
+alias :wq=exit
+alias gs='git status'
+alias ga='git add'
+alias gc='git commit'
+alias gp='git push'
+
 # Alias definitions.
 # You may want to put all your additions into a separate file like
 # ~/.bash_aliases, instead of adding them here directly.
