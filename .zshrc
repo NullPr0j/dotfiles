@@ -11,7 +11,11 @@ alias test='echo works'
 alias hey='php artisan'
 alias yeet='git push '
 alias ani='fastanime anilist'
-export PATH="$PATH:/sbin:/home/nullproj/.config/composer/vendor/bin:/home/nullproj/go/bin:/home/nullproj/.local/bin:/home/nullproj/.npm-global/bin"
+alias gs='git status'
+alias ga='git add'
+alias gc='git commit'
+alias gp='git push'
+export PATH="$PATH:/sbin:$HOME/.config/composer/vendor/bin:$HOME/go/bin:$HOME/.local/bin:$HOME/.npm-global/bin"
 # Basic auto/tab complete:
 autoload -U compinit 
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}' menu select

@@ -15,7 +15,9 @@ set $togglemic "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
 set $wpmenu "$scriptdir/wallpaper_switcher" 
 set $swappy "$scriptdir/open_latest.sh"
 set $launcher 'pkill rofi || rofi -show drun'
-set $command 'pkill rofi || rofi -show run -config /home/nullproj/.config/rofi/alt.rasi'
+set $command 'pkill rofi || rofi -show run -config $HOME/.config/rofi/alt.rasi'
+set $btmenu $scriptdir/rofibt.sh
+set $wifimenu $scriptdir/rofi-wifi-menu.sh
 set $cliphistory "pkill rofi ||cliphist list | rofi -dmenu -p select item | cliphist decode | wl-copy"
 set $clipdel "pkill rofi ||cliphist list | rofi -dmenu -p select item | cliphist delete"
 set $emoji 'pkill rofi ||rofi -modi emoji -show emoji'
