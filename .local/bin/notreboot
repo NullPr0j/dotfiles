@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+# notreboot - Refresh your Arch system without losing uptime
+# ⚡ Restart daemons, reload configs, and keep your system alive
+
+set -euo pipefail
+
+echo "🌀 Running notreboot..."
+echo "────────────────────────────"
+
+# Step 1: Reload systemd manager configuration
+echo "🔄 Reloading systemd manager..."
+sudo systemctl daemon-reexec
+sudo systemctl daemon-reload
+
+# Step 2: Restart user systemd daemons
+echo "👤 Reloading user systemd manager..."
+systemctl --user daemon-reexec
+systemctl --user daemon-reload
+
+# Step 3: Restart safe system services
+SAFE_SERVICES=(
+  "NetworkManager"
+  "systemd-timesyncd"
+  "cups"
+  "cronie"
+  "bluetooth"
+  "avahi-daemon"
+)
+
+echo "🚀 Restarting safe system services..."
+for svc in "${SAFE_SERVICES[@]}"; do
+  if systemctl is-active --quiet "$svc"; then
+    echo "   ↻ Restarting $svc..."
+    sudo systemctl restart "$svc"
+  else
+    echo "   ⚪ Skipping inactive: $svc"
+  fi
+done
+
+# Step 4: Restart user services (safe ones)
+USER_SERVICES=$(systemctl --user list-units --type=service --state=running --no-legend | awk '{print $1}')
+echo "👥 Restarting user services..."
+for usvc in $USER_SERVICES; do
+  if systemctl --user show "$usvc" -p CanRestart | grep -q "yes"; then
+    echo "   ↻ Restarting $usvc..."
+    systemctl --user restart "$usvc" || echo "   ⚠️ Failed: $usvc"
+  fi
+done
+
+# Step 5: Hyprland / WM reload
+if pgrep -x "Hyprland" >/dev/null; then
+  echo "🎨 Reloading Hyprland config..."
+  hyprctl reload || true
+fi
+
+# Step 6: Sanity checks
+echo "🧠 Checking for failed units..."
+sudo systemctl --failed || true
+systemctl --user --failed || true
+
+echo "✅ Notreboot complete! Uptime preserved."
+uptime -p
+echo "────────────────────────────"
+

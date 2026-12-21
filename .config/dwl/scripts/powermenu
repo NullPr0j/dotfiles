@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+if pidof fuzzel >/dev/null; then
+  killall fuzzel
+  exit 0
+fi
+
+actions=("Lock" "Suspend" "Reboot" "Shutdown" "Exit DWL")
+choice=$(printf "%s\n" "${actions[@]}" | fuzzel --dmenu -p "Power: ")
+
+case "$choice" in
+  Lock) loginctl lock-session || hyprlock ;;
+  Suspend) systemctl suspend ;;
+  Shutdown) systemctl poweroff ;;
+  Reboot) systemctl reboot ;;
+  "Exit DWL")
+    if command -v uwsm >/dev/null 2>&1 && { [ -n "$UWSM_FINAL_ID" ] || [ -n "$UWSM_EXEC" ]; }; then
+      uwsm stop
+    else
+      pkill -x dwl
+    fi
+    ;;
+  *) exit 0 ;;
+esac

@@ -1,0 +1,56 @@
+# Arch Linux official packages for dwl + somebar + desktop environment
+# Build dependencies (dwl & somebar)
+base-devel
+git
+meson
+ninja
+pkgconf
+wayland
+wayland-protocols
+wlroots0.20
+libxkbcommon
+libinput
+libxcb
+xcb-util-wm
+xorg-xwayland
+cairo
+pango
+pixman
+libdrm
+
+# Desktop & utilities
+foot
+kitty
+fuzzel
+wl-clipboard
+cliphist
+swaync
+polkit-gnome
+hypridle
+hyprlock
+udiskie
+wlr-randr
+brightnessctl
+wiremix
+grim
+slurp
+swappy
+jq
+libnotify
+uwsm
+rofi-emoji
+starship
+fastfetch
+btop
+yazi
+mpv
+noto-fonts
+noto-fonts-emoji
+ttf-nerd-fonts-symbols
+bluez
+bluez-utils
+networkmanager
+
+# AUR packages (installed separately via paru/yay in bootstrap.sh)
+# AUR: bluetuith
+# AUR: wbg

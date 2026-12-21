@@ -1,0 +1,13 @@
+#!/usr/bin/env sh
+# Fast, robust terminal launcher for dwl
+# Uses footclient when server is running, standalone foot otherwise.
+# 'exec' ensures the shell is replaced immediately, so closing the window
+# never triggers an exit-code fallback chain!
+
+SOCK="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/foot-${WAYLAND_DISPLAY:-wayland-0}.sock"
+if [ -S "$SOCK" ]; then
+    exec footclient --app-id=Terminal "$@"
+fi
+
+exec foot --app-id=Terminal "$@"
+

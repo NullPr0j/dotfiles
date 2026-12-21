@@ -1,0 +1,177 @@
+/* Gruvbox Dark SwayNC Theme */
+
+:root {
+  --cc-bg: rgba(40, 40, 40, 0.95);
+  --noti-border-color: #504945;
+  --noti-bg: 40, 40, 40;
+  --noti-bg-alpha: 0.95;
+  --noti-bg-darker: #1d2021;
+  --noti-bg-hover: #3c3836;
+  --noti-bg-focus: #504945;
+  --noti-close-bg: #3c3836;
+  --noti-close-bg-hover: #cc241d;
+  --text-color: #ebdbb2;
+  --text-color-disabled: #928374;
+  --bg-selected: #fe8019;
+  --notification-icon-size: 48px;
+  --notification-app-icon-size: 20px;
+  --border-radius: 6px;
+  --border: 1px solid var(--noti-border-color);
+  --font-size-body: 13px;
+  --font-size-summary: 14px;
+  --hover-transition: background 0.15s ease-in-out;
+}
+
+notificationwindow, blankwindow {
+  background: transparent;
+}
+
+/* Floating notification container */
+.floating-notifications {
+  background: transparent;
+}
+
+.notification-row {
+  background: transparent;
+  outline: none;
+}
+
+.notification-row .notification-background {
+  padding: 4px 8px;
+}
+
+.notification-row .notification-background .notification {
+  border-radius: var(--border-radius);
+  border: 1px solid #504945;
+  padding: 8px 12px;
+  background: rgba(40, 40, 40, 0.95);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  color: #ebdbb2;
+}
+
+.notification-row .notification-background .notification.low {
+  border-color: #3c3836;
+}
+
+.notification-row .notification-background .notification.normal {
+  border-color: #fe8019;
+}
+
+.notification-row .notification-background .notification.critical {
+  border: 2px solid #cc241d;
+  background: rgba(45, 25, 25, 0.98);
+}
+
+.notification-content {
+  padding: 2px 4px;
+}
+
+.summary {
+  font-weight: bold;
+  font-size: var(--font-size-summary);
+  color: #fabd2f;
+}
+
+.body {
+  font-size: var(--font-size-body);
+  color: #ebdbb2;
+}
+
+.time {
+  font-size: 11px;
+  color: #a89984;
+  margin-right: 28px;
+}
+
+/* Close button on notification cards */
+.close-button {
+  background: #3c3836;
+  color: #ebdbb2;
+  border-radius: 50%;
+  padding: 2px;
+  margin-top: 6px;
+  margin-right: 6px;
+  border: 1px solid #504945;
+  min-width: 22px;
+  min-height: 22px;
+}
+
+.close-button:hover {
+  background: #cc241d;
+  color: #fbf1c7;
+  border-color: #fb4934;
+}
+
+/* Control Center / Dock */
+.control-center {
+  background: rgba(40, 40, 40, 0.96);
+  border: 1px solid #fe8019;
+  border-radius: var(--border-radius);
+  color: #ebdbb2;
+  padding: 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
+}
+
+.control-center .notification-row .notification-background .notification {
+  border: 1px solid #504945;
+  background: #32302f;
+  margin-bottom: 6px;
+}
+
+.control-center .notification-row .notification-background .notification:hover {
+  background: #3c3836;
+}
+
+/* Widgets */
+.widget-title {
+  color: #fabd2f;
+  font-weight: bold;
+  font-size: 1.15rem;
+  margin-bottom: 8px;
+}
+
+.widget-title > button {
+  background: #3c3836;
+  color: #ebdbb2;
+  border: 1px solid #504945;
+  border-radius: 4px;
+  padding: 4px 10px;
+}
+
+.widget-title > button:hover {
+  background: #cc241d;
+  color: #fbf1c7;
+  border-color: #fb4934;
+}
+
+/* DND Widget */
+.widget-dnd {
+  background: #32302f;
+  border: 1px solid #504945;
+  border-radius: var(--border-radius);
+  padding: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.widget-dnd > label {
+  color: #ebdbb2;
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+
+.widget-dnd switch {
+  background: #3c3836;
+  border: 1px solid #504945;
+  border-radius: 12px;
+}
+
+.widget-dnd switch:checked {
+  background: #fe8019;
+  border-color: #fabd2f;
+}
+
+.widget-dnd switch slider {
+  background: #ebdbb2;
+  border-radius: 50%;
+}
+

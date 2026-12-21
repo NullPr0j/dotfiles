@@ -1,0 +1,34 @@
+#!/bin/bash
+
+# File to track packages to remove
+REMOVE_LIST="/tmp/packages_to_remove.txt"
+> "$REMOVE_LIST"
+
+packages=$(pacman -Qqe)
+
+for pkg in $packages; do
+    echo "--------------------------------------------------"
+    echo "Package: $pkg"
+    pacman -Qi "$pkg" | grep -E '^(Description|URL)'
+    
+    echo "Key binaries/files (first 10):"
+    pacman -Ql "$pkg" | grep '/bin/' | awk '{print $2}' | head -n 10
+    
+    read -p "Do you want to keep $pkg? [Y/n]: " choice
+    case "$choice" in
+        n|N) 
+            echo "$pkg" >> "$REMOVE_LIST"
+            echo "Flagged $pkg for removal."
+            ;;
+        *) echo "Keeping $pkg" ;;
+    esac
+done
+
+# Perform batch removal
+if [ -s "$REMOVE_LIST" ]; then
+    echo "Removing flagged packages in one transaction..."
+    sudo pacman -Rns $(cat "$REMOVE_LIST")
+    rm "$REMOVE_LIST"
+else
+    echo "No packages flagged for removal."
+fi

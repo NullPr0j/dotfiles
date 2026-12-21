@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# yazi-mtp: mount/unmount an MTP phone via gvfs and symlink it to ~/phone
+LINK="$HOME/phone"
+GVFS="/run/user/$(id -u)/gvfs"
+
+find_path() { ls -d "$GVFS"/mtp:host=* 2>/dev/null | head -n1; }
+pause() { read -rp "Press Enter to continue..."; }
+
+case "${1:-}" in
+  mount)
+    p="$(find_path)"
+    if [ -z "$p" ]; then
+      uri="$(gio mount -li | sed -n 's/.*activation_root=\(mtp:\/\/[^ ]*\).*/\1/p' | head -n1)"
+      if [ -z "$uri" ]; then
+        echo "No MTP device found."
+        echo "Unlock the phone and set USB mode to 'File transfer'."
+        pause; exit 1
+      fi
+      gio mount "$uri" || true
+      for _ in $(seq 20); do
+        p="$(find_path)"
+        [ -n "$p" ] && break
+        sleep 0.3
+      done
+    fi
+    if [ -z "$p" ]; then
+      echo "Mounted, but no FUSE path under $GVFS."
+      echo "Check that gvfsd-fuse is running: pgrep -a gvfsd-fuse"
+      pause; exit 1
+    fi
+    ln -sfn "$p" "$LINK"
+    ;;
+  unmount)
+    uri="$(gio mount -li | sed -n 's/.*\(mtp:\/\/[^ ]*\).*/\1/p' | head -n1)"
+    if [ -n "$uri" ]; then
+      gio mount -u "$uri" || { pause; exit 1; }
+    fi
+    rm -f "$LINK"
+    ;;
+  *)
+    echo "usage: yazi-mtp {mount|unmount}"; exit 1
+    ;;
+esac

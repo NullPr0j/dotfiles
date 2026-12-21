@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Start dwl Wayland compositor with somebar and autostart configuration
+export PATH="$HOME/.local/bin:$PATH"
+exec "$HOME/.local/bin/dwl" -s "$HOME/.config/dwl/autostart.sh"
+

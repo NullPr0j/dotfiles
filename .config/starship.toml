@@ -1,7 +1,3 @@
-#
-# prezto - mimic the default prezto prompt (sorin)
-#
-
 add_newline = false
 
 # A minimal left prompt
@@ -51,3 +47,11 @@ disabled = true
 [status]
 disabled = false
 symbol = '✘ '
+
+[username]
+show_always = true
+style_user = "bold cyan"
+
+[hostname]
+ssh_only = false
+style = "bold cyan"

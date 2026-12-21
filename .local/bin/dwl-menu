@@ -1,0 +1,7 @@
+#!/usr/bin/env sh
+# Toggle Fuzzel application menu: if running, close it; else launch it.
+if pkill -x fuzzel; then
+    exit 0
+fi
+exec fuzzel "$@"
+
