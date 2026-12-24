@@ -88,7 +88,7 @@ fi
 # 5. Permissions, wallpaper symlink, and user services
 log "Setting executable permissions and enabling user services..."
 chmod +x "$HOME/.config/dwl/autostart.sh" "$HOME/.config/dwl/scripts/"* 2>/dev/null || true
-for s in dwl-terminal dwl-menu startdwl notreboot cleaner yazi-mtp; do
+for s in dwl-terminal dwl-menu dwl-context-menu startdwl notreboot cleaner yazi-mtp; do
   [ -f "$HOME/.local/bin/$s" ] && chmod +x "$HOME/.local/bin/$s"
 done
 

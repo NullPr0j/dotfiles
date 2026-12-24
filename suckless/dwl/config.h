@@ -109,6 +109,7 @@ static const enum libinput_config_tap_button_map button_map = LIBINPUT_CONFIG_TA
 static const char *termcmd[]       = { "dwl-terminal", NULL };
 static const char *termalt[]       = { "kitty", "-1", "--class=Terminal", NULL };
 static const char *menucmd[]       = { "dwl-menu", NULL };
+static const char *ctxmenucmd[]    = { "dwl-context-menu", NULL };
 static const char *nmtcmd[]        = { "foot", "--app-id=floating", "-T", "Network Manager", "-e", "nmtui", NULL };
 
 static const Key keys[] = {
@@ -227,7 +228,7 @@ static const Button buttons[] = {
 	{ MODKEY, BTN_LEFT,   moveresize,     {.ui = CurMove} },
 	{ MODKEY, BTN_MIDDLE, togglefloating, {0} },
 	{ MODKEY, BTN_RIGHT,  moveresize,     {.ui = CurResize} },
-	{ 0,      BTN_RIGHT,  spawn,          {.v = menucmd} },
+	{ 0,      BTN_RIGHT,  spawn,          {.v = ctxmenucmd} },
 };
 
 static const Axis axes[] = {

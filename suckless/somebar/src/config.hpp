@@ -45,6 +45,7 @@ constexpr ColorScheme colorActive = {
     /* status_bg:   */ Color(GRV_BG),
 };
 constexpr const char* termcmd[] = {"dwl-terminal", nullptr};
+constexpr const char* ctxmenucmd[] = {"dwl-context-menu", nullptr};
 
 static std::vector<std::string> tagNames = {
 	"", "󰈹", "",
@@ -53,5 +54,8 @@ static std::vector<std::string> tagNames = {
 };
 
 constexpr Button buttons[] = {
-	{ ClkStatusText,   BTN_RIGHT,  spawn,      {.v = termcmd} },
+	{ ClkTagBar,       BTN_RIGHT,  spawn,      {.v = ctxmenucmd} },
+	{ ClkLayoutSymbol, BTN_RIGHT,  spawn,      {.v = ctxmenucmd} },
+	{ ClkWinTitle,     BTN_RIGHT,  spawn,      {.v = ctxmenucmd} },
+	{ ClkStatusText,   BTN_RIGHT,  spawn,      {.v = ctxmenucmd} },
 };

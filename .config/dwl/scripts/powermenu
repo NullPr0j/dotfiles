@@ -1,11 +1,25 @@
 #!/usr/bin/env bash
-if pidof fuzzel >/dev/null; then
-  killall fuzzel
+# Centered compact square-grid powermenu via rofi
+if pkill -x rofi; then
   exit 0
 fi
 
-actions=("Lock" "Suspend" "Reboot" "Shutdown" "Exit DWL")
-choice=$(printf "%s\n" "${actions[@]}" | fuzzel --dmenu -p "Power: ")
+THEME="$HOME/.config/rofi/gruvbox.rasi"
+
+choice=$(printf "%s\0display\x1f%s\n" \
+  "Lock"      $'\nLock' \
+  "Suspend"   $'\nSuspend' \
+  "Reboot"    $'\nReboot' \
+  "Shutdown"  $'\nShutdown' \
+  "Exit DWL"  $'󰍃\nExit' | \
+  rofi -dmenu -i -format s -theme "$THEME" -theme-str '
+    window { width: 680px; padding: 18px; }
+    mainbox { children: [ listview ]; }
+    listview { columns: 5; lines: 1; spacing: 12px; }
+    element { orientation: vertical; padding: 26px 8px; border: 1px solid; border-color: #3c3836; }
+    element-icon { enabled: false; }
+    element-text { horizontal-align: 0.5; vertical-align: 0.5; font: "Noto Sans, Symbols Nerd Font 14"; }
+  ')
 
 case "$choice" in
   Lock) loginctl lock-session || hyprlock ;;

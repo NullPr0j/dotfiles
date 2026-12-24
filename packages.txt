@@ -22,6 +22,8 @@ libdrm
 foot
 kitty
 fuzzel
+rofi
+wtype
 wl-clipboard
 cliphist
 swaync

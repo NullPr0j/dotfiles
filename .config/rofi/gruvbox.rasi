@@ -1,0 +1,84 @@
+/* Gruvbox Dark Rofi Theme (mouse-friendly, matches dwl/somebar/fuzzel) */
+configuration {
+    show-icons: true;
+    icon-theme: "hicolor";
+    hover-select: true;
+    me-select-entry: "";
+    me-accept-entry: "MousePrimary";
+}
+
+* {
+    bg:          #282828;
+    bg-alt:      #3c3836;
+    fg:          #ebdbb2;
+    fg-dim:      #a89984;
+    accent:      #fe8019;
+    urgent:      #cc241d;
+
+    background-color: transparent;
+    text-color:       @fg;
+    font:             "Noto Sans, Symbols Nerd Font 12";
+}
+
+window {
+    background-color: @bg;
+    border:           2px solid;
+    border-color:     @accent;
+    border-radius:    0px;
+    padding:          14px;
+    width:            360px;
+}
+
+mainbox {
+    spacing:          10px;
+    children:         [ inputbar, listview ];
+}
+
+inputbar {
+    background-color: @bg-alt;
+    padding:          8px 12px;
+    spacing:          8px;
+    children:         [ prompt, entry ];
+}
+
+prompt {
+    text-color:       @accent;
+}
+
+entry {
+    placeholder:      "Filter...";
+    placeholder-color:@fg-dim;
+}
+
+listview {
+    lines:            8;
+    columns:          1;
+    spacing:          6px;
+    scrollbar:        false;
+    fixed-height:     false;
+}
+
+element {
+    padding:          10px 12px;
+    spacing:          10px;
+    background-color: transparent;
+    text-color:       @fg;
+    cursor:           pointer;
+}
+
+element selected.normal {
+    background-color: @bg-alt;
+    text-color:       @accent;
+    border:           1px solid;
+    border-color:     @accent;
+}
+
+element-icon {
+    size:             22px;
+    cursor:           inherit;
+}
+
+element-text {
+    vertical-align:   0.5;
+    cursor:           inherit;
+}

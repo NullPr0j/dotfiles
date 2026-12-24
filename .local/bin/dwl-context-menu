@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Aggregate mouse-friendly context menu for dwl & somebar right-click
+if pkill -x rofi; then
+  exit 0
+fi
+
+THEME="$HOME/.config/rofi/gruvbox.rasi"
+
+options=(
+  "󰍹  Workspaces"
+  "󰀻  Apps"
+  "󰸉  Wallpaper"
+  "󰕾  Audio"
+  "󰂯  Bluetooth"
+  "󰖩  Network"
+  "⏻  Power"
+)
+
+choice=$(printf "%s\n" "${options[@]}" | rofi -dmenu -i -theme "$THEME" \
+  -theme-str 'window { width: 260px; } mainbox { children: [ listview ]; } listview { lines: 7; }')
+
+case "$choice" in
+  *"Workspaces")
+    exec "$HOME/.config/dwl/scripts/workspaces_menu.sh"
+    ;;
+  *"Apps")
+    exec rofi -show drun -theme "$THEME" -theme-str 'window { width: 520px; } listview { lines: 10; }'
+    ;;
+  *"Wallpaper")
+    exec "$HOME/.config/dwl/scripts/wallpaper_switcher"
+    ;;
+  *"Audio")
+    pkill -x wiremix || exec foot --app-id=floating -T 'Volume Mixer' -e wiremix
+    ;;
+  *"Bluetooth")
+    pkill -x bluetuith || exec foot --app-id=bluetooth -T 'Bluetooth Manager' -e bluetuith
+    ;;
+  *"Network")
+    pkill -x nmtui || exec foot --app-id=floating -T 'Network Manager' -e nmtui
+    ;;
+  *"Power")
+    exec "$HOME/.config/dwl/scripts/powermenu"
+    ;;
+  *)
+    exit 0
+    ;;
+esac
